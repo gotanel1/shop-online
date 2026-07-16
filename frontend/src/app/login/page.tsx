@@ -68,7 +68,7 @@ export default function LoginPage() {
       } else if (res.code === 3) {
         setError(res.msg || "บัญชีของคุณถูกระงับการเข้าใช้งาน");
       }
-    } catch (err: any) {
+    } catch (err) {
       setError("เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์ กรุณาลองใหม่อีกครั้ง");
       console.error(err);
     } finally {
@@ -101,7 +101,7 @@ export default function LoginPage() {
       } else {
         setError("เกิดข้อผิดพลาดในการลงทะเบียน กรุณาลองใหม่อีกครั้ง");
       }
-    } catch (err: any) {
+    } catch (err) {
       setError("เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้งภายหลัง");
       console.error(err);
     } finally {

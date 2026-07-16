@@ -132,7 +132,7 @@ const MOCK_PRODUCTS: Product[] = [
 ];
 
 let MOCK_CART: CartItem[] = [];
-let MOCK_ORDERS: Order[] = [];
+const MOCK_ORDERS: Order[] = [];
 
 // 3. API Methods รองรับการเรียกแบบ REST-like Path
 export const api = {
@@ -195,7 +195,7 @@ export const api = {
     },
 
     // /api/products
-    list: async (filters?: { type?: string; priceStart?: number; priceEnd?: number; sort?: string }): Promise<Product[]> => {
+    list: async (filters?: { type?: string; priceStart?: number; priceEnd?: number; sort?: string; search?: string }): Promise<Product[]> => {
       console.log('[API MOCK] GET /api/products with filters:', filters);
 
       /*
@@ -205,7 +205,8 @@ export const api = {
           type: filters?.type || '',
           price_start: filters?.priceStart || 0,
           price_end: filters?.priceEnd || 500,
-          sort: filters?.sort || '0'
+          sort: filters?.sort || '0',
+          search: filters?.search || ''
         }
       });
       return response.data;
@@ -219,6 +220,13 @@ export const api = {
         }
         if (filters.priceStart !== undefined && filters.priceEnd !== undefined) {
           products = products.filter(p => p.price >= filters.priceStart! && p.price <= filters.priceEnd!);
+        }
+        if (filters.search) {
+          const query = filters.search.toLowerCase();
+          products = products.filter(p => 
+            p.name.toLowerCase().includes(query) || 
+            p.description.toLowerCase().includes(query)
+          );
         }
         if (filters.sort) {
           if (filters.sort === '1') {
