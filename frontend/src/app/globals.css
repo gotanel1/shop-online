@@ -1,3 +1,4 @@
+/* Force Rebuild to compile new Tailwind classes */
 @import "tailwindcss";
 
 :root {
